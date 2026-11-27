@@ -20,6 +20,8 @@ import {
   ArrowLeft,
   CheckCircle2,
   RotateCcw,
+  Download,
+  Paperclip,
   Menu,
   X,
 } from 'lucide-react'
@@ -30,10 +32,13 @@ import {
   STUDENT_PROFILE,
   ATTENDANCE_DATA,
   TIMETABLE_WEEKS,
-  PORTAL_ASSIGNMENTS,
-  PORTAL_NOTICES,
-  PORTAL_EVENTS,
 } from '../data/portalData'
+import {
+  usePortalState,
+  downloadAttachment,
+  prependActivity,
+  formatShortDate,
+} from '../data/portalStore'
 
 const SIDEBAR_TABS = [
   { id: 'attendance', label: 'Attendance', icon: CalendarCheck2 },
@@ -122,14 +127,50 @@ function AttendanceDonut({ percentage, ready = true }) {
 }
 
 export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
+  const [sharedState, updateSharedState] = usePortalState()
   const [activeTab, setActiveTab] = useState('attendance')
   const [[weekIdx, weekDir], setWeekState] = useState([0, 1])
-  const [assignments, setAssignments] = useState(PORTAL_ASSIGNMENTS)
   const [assignmentFilter, setAssignmentFilter] = useState('All')
   const [notifOpen, setNotifOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [showTopBtn, setShowTopBtn] = useState(false)
+
+  // Live synced data connected to Employee Portal edits
+  const assignments = sharedState.assignments
+    .filter(
+      (a) =>
+        a.status !== 'Draft' &&
+        (a.classId === 'cls-12a' ||
+          a.classId === 'all' ||
+          (a.className || '').includes('XII'))
+    )
+    .map((a) => ({
+      ...a,
+      due: formatShortDate(a.due),
+      status: a.studentStatus || (a.status === 'Completed' ? 'Submitted' : 'Pending'),
+    }))
+
+  const studentNotices = sharedState.notices
+    .filter((n) => n.audience !== 'Faculty Only')
+    .map((n) => ({
+      ...n,
+      body: n.summary,
+    }))
+
+  const studentEvents = sharedState.events || []
+
+  const savedClass12Attendance = (sharedState.attendanceLogs || []).find(
+    (l) => l.classId === 'cls-12a'
+  )
+  const livePresentDays =
+    ATTENDANCE_DATA.presentDays +
+    (savedClass12Attendance?.ananyaStatus === 'Present' ? 1 : 0)
+  const liveAbsentDays =
+    ATTENDANCE_DATA.absentDays +
+    (savedClass12Attendance?.ananyaStatus === 'Absent' ? 1 : 0)
+  const liveTotalDays = livePresentDays + liveAbsentDays
+  const liveAttendancePct = Math.round((livePresentDays / liveTotalDays) * 100)
 
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, {
@@ -145,9 +186,9 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const presentCount = useCountUp(ATTENDANCE_DATA.presentDays, ready)
-  const absentCount = useCountUp(ATTENDANCE_DATA.absentDays, ready)
-  const totalCount = useCountUp(ATTENDANCE_DATA.totalDays, ready)
+  const presentCount = useCountUp(livePresentDays, ready)
+  const absentCount = useCountUp(liveAbsentDays, ready)
+  const totalCount = useCountUp(liveTotalDays, ready)
 
   const currentWeek = TIMETABLE_WEEKS[weekIdx]
 
@@ -159,13 +200,31 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
   }
 
   const toggleAssignmentStatus = (id) => {
-    setAssignments((prev) =>
-      prev.map((a) =>
-        a.id === id
-          ? { ...a, status: a.status === 'Pending' ? 'Submitted' : 'Pending' }
-          : a
-      )
-    )
+    updateSharedState((prev) => {
+      const target = prev.assignments.find((a) => a.id === id)
+      if (!target) return prev
+      const current =
+        target.studentStatus ||
+        (target.status === 'Completed' ? 'Submitted' : 'Pending')
+      const next = current === 'Pending' ? 'Submitted' : 'Pending'
+      return {
+        ...prev,
+        assignments: prev.assignments.map((a) => {
+          if (a.id !== id) return a
+          const delta = next === 'Submitted' ? 1 : -1
+          return {
+            ...a,
+            studentStatus: next,
+            submissionsCount: Math.max(0, (a.submissionsCount || 0) + delta),
+          }
+        }),
+        activities: prependActivity(
+          prev.activities,
+          `${STUDENT_PROFILE.name} (${STUDENT_PROFILE.classSection}) marked "${target.title}" as ${next}`,
+          next === 'Submitted' ? 'bg-[#28a76c]' : 'bg-[#e37c24]'
+        ),
+      }
+    })
   }
 
   const filteredAssignments =
@@ -305,7 +364,7 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
                       </button>
                     </div>
                     <div className="mt-1 divide-y divide-slate-100">
-                      {PORTAL_NOTICES.map((n) => (
+                      {studentNotices.map((n) => (
                         <button
                           key={n.id}
                           type="button"
@@ -650,7 +709,7 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
                       </div>
 
                       <div className="mt-5 flex flex-col sm:flex-row xl:flex-row items-center justify-between gap-5">
-                        <AttendanceDonut percentage={ATTENDANCE_DATA.percentage} ready={ready} />
+                        <AttendanceDonut percentage={liveAttendancePct} ready={ready} />
 
                         <div className="w-full sm:flex-1 space-y-2.5 text-sm">
                           <div className="flex items-center justify-between px-2.5 py-1.5 rounded-xl hover:bg-white/70 transition-colors">
@@ -854,7 +913,7 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
                         </div>
 
                         <div className="mt-2.5 divide-y divide-slate-200/50">
-                          {PORTAL_NOTICES.map((notice) => (
+                          {studentNotices.map((notice) => (
                             <button
                               key={notice.id}
                               type="button"
@@ -901,7 +960,7 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
                         </div>
 
                         <div className="mt-3 divide-y divide-slate-200/50">
-                          {PORTAL_EVENTS.map((ev) => (
+                          {studentEvents.map((ev) => (
                             <button
                               key={ev.id}
                               type="button"
@@ -1072,6 +1131,23 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
                           <p className="text-xs text-[#3b527a] mt-1.5">
                             {item.details}
                           </p>
+                          {item.attachmentName && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                downloadAttachment(
+                                  item.attachmentName,
+                                  item.attachmentDataUrl,
+                                  `${item.title}\nSubject: ${item.subject}\nDue: ${item.due}\n\n${item.details}`
+                                )
+                              }
+                              className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#f4f8ff] border border-[#dce8fb] text-[11px] font-semibold text-[#143772] hover:bg-[#e7f0fd] cursor-pointer"
+                            >
+                              <Paperclip className="w-3 h-3 text-[#d9971f]" />
+                              <span>{item.attachmentName}</span>
+                              <Download className="w-3 h-3" />
+                            </button>
+                          )}
                         </div>
                       </div>
                       <button
@@ -1117,7 +1193,7 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
                   </button>
                 </div>
                 <div className="mt-4 space-y-3">
-                  {PORTAL_NOTICES.map((n) => (
+                  {studentNotices.map((n) => (
                     <div
                       key={n.id}
                       className="p-4 rounded-2xl bg-white/45 backdrop-blur-md border border-white/80 hover:bg-white/70 transition-colors"
@@ -1158,7 +1234,7 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
                   </button>
                 </div>
                 <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {PORTAL_EVENTS.map((ev) => (
+                  {studentEvents.map((ev) => (
                     <div
                       key={ev.id}
                       className="p-5 rounded-2xl bg-white/45 backdrop-blur-md border border-white/80 hover:bg-white/70 flex items-center gap-4 transition-colors group"

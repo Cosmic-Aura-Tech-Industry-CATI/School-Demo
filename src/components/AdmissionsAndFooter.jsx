@@ -51,12 +51,13 @@ export function AdmissionsAndFooter({
                     <span>Apply Online</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
-                  <a
-                    href="#contact"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/30 bg-white/10 text-white font-semibold text-sm hover:bg-white/20 transition-all"
+                  <button
+                    type="button"
+                    onClick={() => onNavigate?.('contact', '#contact-us')}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/30 bg-white/10 text-white font-semibold text-sm hover:bg-white/20 transition-all cursor-pointer"
                   >
                     Campus Office
-                  </a>
+                  </button>
                 </div>
               </div>
             </div>
@@ -140,10 +141,10 @@ export function AdmissionsAndFooter({
                 <li>
                   <button
                     type="button"
-                    onClick={() => onOpenPortal('parent')}
+                    onClick={() => onOpenPortal('employee')}
                     className="hover:text-[#f2c253] transition-colors cursor-pointer"
                   >
-                    Parent Portal
+                    Employee Portal
                   </button>
                 </li>
               </ul>
@@ -157,12 +158,12 @@ export function AdmissionsAndFooter({
                 <li className="flex items-start gap-2.5">
                   <MapPin className="w-4 h-4 text-[#f2c253] shrink-0 mt-1" />
                   <span>
-                    St. Mary&apos;s Avenue, Civil Lines, Education City – 110001
+                    Civil Lines, Prayagraj – 211001, Uttar Pradesh
                   </span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Phone className="w-4 h-4 text-[#f2c253] shrink-0" />
-                  <span>+91 11 2345 6789</span>
+                  <span>+91 532 240 4820</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Mail className="w-4 h-4 text-[#f2c253] shrink-0" />
@@ -170,7 +171,7 @@ export function AdmissionsAndFooter({
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Clock className="w-4 h-4 text-[#f2c253] shrink-0" />
-                  <span>Mon – Sat: 8:00 AM – 2:30 PM</span>
+                  <span>Mon – Fri: 9:00 AM – 4:00 PM</span>
                 </li>
               </ul>
             </div>

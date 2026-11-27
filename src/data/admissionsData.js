@@ -57,7 +57,7 @@ export const IMPORTANT_DATES = [
 ]
 
 export const ADMISSIONS_CONTACT = {
-  phone: '+91 11 2345 6789',
+  phone: '+91 532 240 4820',
   email: 'admissions@maryjesusschool.edu.in',
   hours: 'Mon – Fri, 9:00 AM – 4:00 PM',
 }

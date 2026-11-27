@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useInView, useScroll, useTransform } from 'framer-motion'
 import {
-  Home,
-  ChevronRight,
   ArrowRight,
   Play,
   Eye,
@@ -22,6 +20,7 @@ import {
   Medal,
 } from 'lucide-react'
 import { Reveal } from './Reveal'
+import { Breadcrumb } from './Breadcrumb'
 import {
   VISION_MISSION_VALUES,
   ABOUT_STATS,
@@ -83,7 +82,12 @@ function CountUpStat({ value, suffix }) {
   )
 }
 
-export function AboutPage({ onGoHome, onOpenStory, onExploreFacilities }) {
+export function AboutPage({
+  onGoHome,
+  onOpenStory,
+  onExploreFacilities,
+  currentPage = 'About Us',
+}) {
   const heroRef = useRef(null)
   const [selectedLeader, setSelectedLeader] = useState(null)
 
@@ -154,21 +158,7 @@ export function AboutPage({ onGoHome, onOpenStory, onExploreFacilities }) {
             </p>
 
             {/* Breadcrumb Pill */}
-            <nav
-              aria-label="Breadcrumb"
-              className="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/25 text-xs font-semibold text-white"
-            >
-              <button
-                type="button"
-                onClick={onGoHome}
-                className="inline-flex items-center gap-1.5 text-slate-200 hover:text-[#f9d877] transition-colors cursor-pointer"
-              >
-                <Home className="w-3.5 h-3.5" />
-                <span>Home</span>
-              </button>
-              <ChevronRight className="w-3.5 h-3.5 text-[#f2c253]" />
-              <span className="text-[#f9d877]">About Us</span>
-            </nav>
+            <Breadcrumb currentPage={currentPage} onGoHome={onGoHome} />
           </motion.div>
         </div>
 

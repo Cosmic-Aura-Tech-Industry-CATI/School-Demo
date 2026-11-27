@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import {
   Megaphone,
   User,
-  Users,
+  Briefcase,
   Phone,
   ChevronDown,
   Menu,
@@ -27,7 +27,17 @@ export function Navbar({
         ? 'Academics'
         : currentView === 'admissions'
           ? 'Admissions'
-          : 'Home'
+          : currentView === 'facilities'
+            ? 'Facilities'
+            : currentView === 'student-life'
+              ? 'Student Life'
+              : currentView === 'gallery'
+                ? 'Gallery'
+                : currentView === 'news-events'
+                  ? 'News & Events'
+                  : currentView === 'contact'
+                    ? 'Contact'
+                    : 'Home'
   )
   const [openDropdown, setOpenDropdown] = useState(null)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -41,7 +51,17 @@ export function Navbar({
           ? 'Academics'
           : currentView === 'admissions'
             ? 'Admissions'
-            : 'Home'
+            : currentView === 'facilities'
+              ? 'Facilities'
+              : currentView === 'student-life'
+                ? 'Student Life'
+                : currentView === 'gallery'
+                  ? 'Gallery'
+                  : currentView === 'news-events'
+                    ? 'News & Events'
+                    : currentView === 'contact'
+                      ? 'Contact'
+                      : 'Home'
     )
   }, [currentView])
 
@@ -72,6 +92,36 @@ export function Navbar({
     if (item.label === 'Admissions') {
       e.preventDefault()
       onNavigate?.('admissions', targetHref)
+      return
+    }
+
+    if (item.label === 'Facilities') {
+      e.preventDefault()
+      onNavigate?.('facilities', targetHref)
+      return
+    }
+
+    if (item.label === 'Student Life') {
+      e.preventDefault()
+      onNavigate?.('student-life', targetHref)
+      return
+    }
+
+    if (item.label === 'Gallery') {
+      e.preventDefault()
+      onNavigate?.('gallery', targetHref)
+      return
+    }
+
+    if (item.label === 'News & Events') {
+      e.preventDefault()
+      onNavigate?.('news-events', targetHref)
+      return
+    }
+
+    if (item.label === 'Contact') {
+      e.preventDefault()
+      onNavigate?.('contact', targetHref)
       return
     }
 
@@ -117,19 +167,20 @@ export function Navbar({
             </button>
             <button
               type="button"
-              onClick={() => onOpenPortal('parent')}
+              onClick={() => onOpenPortal('employee')}
               className="inline-flex items-center gap-1.5 hover:text-[#f9d877] transition-colors cursor-pointer"
             >
-              <Users className="w-3.5 h-3.5 text-[#f2c253]" />
-              <span>Parent Portal</span>
+              <Briefcase className="w-3.5 h-3.5 text-[#f2c253]" />
+              <span>Employee Portal</span>
             </button>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-1.5 hover:text-[#f9d877] transition-colors"
+            <button
+              type="button"
+              onClick={() => onNavigate?.('contact', '#contact-us')}
+              className="inline-flex items-center gap-1.5 hover:text-[#f9d877] transition-colors cursor-pointer"
             >
               <Phone className="w-3.5 h-3.5 text-[#f2c253]" />
               <span>Contact Us</span>
-            </a>
+            </button>
           </div>
         </div>
       </div>
@@ -323,12 +374,12 @@ export function Navbar({
                     type="button"
                     onClick={() => {
                       setMobileOpen(false)
-                      onOpenPortal('parent')
+                      onOpenPortal('employee')
                     }}
                     className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-[#0c234b]/20 text-[#0c234b] text-xs font-semibold"
                   >
-                    <Users className="w-3.5 h-3.5" />
-                    Parent Portal
+                    <Briefcase className="w-3.5 h-3.5" />
+                    Employee Portal
                   </button>
                 </div>
               </div>

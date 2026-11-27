@@ -1,8 +1,6 @@
 import { useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import {
-  Home,
-  ChevronRight,
   Users,
   GraduationCap,
   FileText,
@@ -20,6 +18,7 @@ import {
   Clock,
 } from 'lucide-react'
 import { Reveal } from './Reveal'
+import { Breadcrumb } from './Breadcrumb'
 import { SchoolCrest } from './SchoolCrest'
 import {
   ELIGIBILITY_GROUPS,
@@ -37,7 +36,11 @@ const DOC_ICONS = {
   MapPin,
 }
 
-export function AdmissionsPage({ onGoHome, onOpenAdmissions }) {
+export function AdmissionsPage({
+  onGoHome,
+  onOpenAdmissions,
+  currentPage = 'Admissions',
+}) {
   const heroRef = useRef(null)
   const [downloaded, setDownloaded] = useState(false)
 
@@ -135,21 +138,7 @@ export function AdmissionsPage({ onGoHome, onOpenAdmissions }) {
               Jesus Senior Secondary School.
             </p>
 
-            <nav
-              aria-label="Breadcrumb"
-              className="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/25 text-xs font-semibold text-white"
-            >
-              <button
-                type="button"
-                onClick={onGoHome}
-                className="inline-flex items-center gap-1.5 text-slate-200 hover:text-[#f9d877] transition-colors cursor-pointer"
-              >
-                <Home className="w-3.5 h-3.5" />
-                <span>Home</span>
-              </button>
-              <ChevronRight className="w-3.5 h-3.5 text-[#f2c253]" />
-              <span className="text-[#f9d877]">Admissions</span>
-            </nav>
+            <Breadcrumb currentPage={currentPage} onGoHome={onGoHome} />
           </motion.div>
         </div>
 

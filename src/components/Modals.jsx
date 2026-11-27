@@ -179,11 +179,19 @@ export function AdmissionsModal({ open, onClose }) {
   )
 }
 
-export function PortalModal({ mode, onClose, onStudentLogin }) {
+export function PortalModal({
+  mode,
+  onClose,
+  onStudentLogin,
+  onEmployeeLogin,
+  employeeName = 'Mr. Amrit Awasthi',
+  employeeId = 'MJ-EMP-2025-042',
+}) {
   const [signedIn, setSignedIn] = useState(false)
   const [loginId, setLoginId] = useState('')
   const [password, setPassword] = useState('')
-  const title = mode === 'parent' ? 'Parent Portal Sign In' : 'Student Portal Login'
+  const isEmployee = mode === 'employee'
+  const title = isEmployee ? 'Employee Portal Login' : 'Student Portal Login'
 
   const close = () => {
     setSignedIn(false)
@@ -197,15 +205,23 @@ export function PortalModal({ mode, onClose, onStudentLogin }) {
       onStudentLogin()
       return
     }
+    if (isEmployee && onEmployeeLogin) {
+      onClose()
+      onEmployeeLogin()
+      return
+    }
     setSignedIn(true)
   }
 
   const handleQuickDemo = () => {
-    setLoginId('MJ-STU-2025-104')
+    setLoginId(isEmployee ? employeeId : 'MJ-STU-2025-104')
     setPassword('maryjesus2025')
     if (mode === 'student' && onStudentLogin) {
       onClose()
       onStudentLogin()
+    } else if (isEmployee && onEmployeeLogin) {
+      onClose()
+      onEmployeeLogin()
     }
   }
 
@@ -235,14 +251,14 @@ export function PortalModal({ mode, onClose, onStudentLogin }) {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-xs font-semibold text-[#1b335c] mb-1">
-              {mode === 'parent' ? 'Registered Parent ID / Mobile' : 'Admission / Roll Number'}
+              {isEmployee ? 'Employee ID / Email' : 'Admission / Roll Number'}
             </label>
             <input
               type="text"
               required
               value={loginId}
               onChange={(e) => setLoginId(e.target.value)}
-              placeholder={mode === 'parent' ? 'MJ-PAR-2025-104' : 'MJ-STU-2025-104'}
+              placeholder={isEmployee ? 'MJ-EMP-2025-042' : 'MJ-STU-2025-104'}
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0c234b]/25 focus:border-[#0c234b]"
             />
           </div>
@@ -264,17 +280,17 @@ export function PortalModal({ mode, onClose, onStudentLogin }) {
             className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-[#0c234b] text-white font-semibold text-sm hover:bg-[#133267] transition-colors cursor-pointer"
           >
             <Lock className="w-4 h-4 text-[#f2c253]" />
-            Access {mode === 'parent' ? 'Parent Portal' : 'Student Dashboard'}
+            Access {isEmployee ? 'Employee Portal' : 'Student Dashboard'}
           </button>
-          {mode === 'student' && (
-            <button
-              type="button"
-              onClick={handleQuickDemo}
-              className="w-full py-2.5 rounded-xl border border-[#0c234b]/20 bg-[#f4f7fb] text-[#0c234b] font-semibold text-xs hover:bg-[#e8eff9] transition-colors cursor-pointer"
-            >
-              Demo Sign In (Ananya Thomas – Class XII-A)
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={handleQuickDemo}
+            className="w-full py-2.5 rounded-xl border border-[#0c234b]/20 bg-[#f4f7fb] text-[#0c234b] font-semibold text-xs hover:bg-[#e8eff9] transition-colors cursor-pointer"
+          >
+            {isEmployee
+              ? `Demo Sign In (${employeeName} – Faculty)`
+              : 'Demo Sign In (Ananya Thomas – Class XII-A)'}
+          </button>
         </form>
       )}
     </ModalShell>

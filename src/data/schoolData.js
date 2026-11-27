@@ -21,24 +21,25 @@ export const NAV_ITEMS = [
   { label: 'Admissions', href: '#admissions' },
   {
     label: 'Facilities',
-    href: '#highlights',
+    href: '#facilities',
     dropdown: [
-      { label: 'Smart Classrooms & Labs', href: '#gallery' },
-      { label: 'Central Library', href: '#gallery' },
-      { label: 'Sports Complex', href: '#gallery' },
+      { label: 'Library & Laboratories', href: '#facilities' },
+      { label: 'Sports & Auditorium', href: '#facilities' },
+      { label: 'Transport, Medical & Safety', href: '#facilities' },
     ],
   },
   {
     label: 'Student Life',
-    href: '#gallery',
+    href: '#student-life',
     dropdown: [
-      { label: 'Sports & Cultural Fest', href: '#updates' },
-      { label: 'Campus Photo Tour', href: '#gallery' },
+      { label: 'Clubs & Co-curriculars', href: '#clubs' },
+      { label: 'House System & Spirit', href: '#houses' },
+      { label: 'Annual Highlights', href: '#student-life' },
     ],
   },
   { label: 'Gallery', href: '#gallery' },
-  { label: 'News & Events', href: '#updates' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'News & Events', href: '#news-events' },
+  { label: 'Contact', href: '#contact-us' },
 ]
 
 export const HERO_SLIDES = [
@@ -90,7 +91,7 @@ export const LATEST_NOTICES = [
     title: 'Summer Term Examination Schedule',
     category: 'Examinations',
     summary:
-      'Detailed subject-wise timetable for Classes I to XII is now published and accessible through the Student & Parent Portal.',
+      'Detailed subject-wise timetable for Classes I to XII is now published and accessible through the Student & Employee Portal.',
   },
   {
     id: 2,

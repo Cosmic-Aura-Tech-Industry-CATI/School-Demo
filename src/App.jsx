@@ -13,7 +13,14 @@ import { AdmissionsAndFooter } from './components/AdmissionsAndFooter'
 import { AboutPage } from './components/AboutPage'
 import { AcademicsPage } from './components/AcademicsPage'
 import { AdmissionsPage } from './components/AdmissionsPage'
+import { FacilitiesPage } from './components/FacilitiesPage'
+import { StudentLifePage } from './components/StudentLifePage'
+import { GalleryPage } from './components/GalleryPage'
+import { NewsEventsPage } from './components/NewsEventsPage'
+import { ContactPage } from './components/ContactPage'
 import { StudentPortal } from './components/StudentPortal'
+import { EmployeePortal } from './components/EmployeePortal'
+import { usePortalState } from './data/portalStore'
 import {
   AdmissionsModal,
   PortalModal,
@@ -24,6 +31,7 @@ import {
 function resolveHashView() {
   const hash = window.location.hash
   if (hash === '#student-portal') return 'portal'
+  if (hash === '#employee-portal') return 'employee'
   if (hash === '#about-us' || hash === '#legacy' || hash === '#principal-message') {
     return 'about'
   }
@@ -39,15 +47,46 @@ function resolveHashView() {
   if (hash === '#admissions') {
     return 'admissions'
   }
+  if (hash === '#facilities') {
+    return 'facilities'
+  }
+  if (hash === '#student-life' || hash === '#clubs' || hash === '#houses') {
+    return 'student-life'
+  }
+  if (hash === '#gallery') {
+    return 'gallery'
+  }
+  if (hash === '#news-events') {
+    return 'news-events'
+  }
+  if (hash === '#contact-us') {
+    return 'contact'
+  }
   return 'site'
 }
 
+const ROUTE_LABELS = {
+  about: 'About Us',
+  academics: 'Academics',
+  admissions: 'Admissions',
+  facilities: 'Facilities',
+  'student-life': 'Student Life',
+  gallery: 'Gallery',
+  'news-events': 'News & Events',
+  contact: 'Contact',
+}
+
 export default function App() {
+  const [portalState] = usePortalState()
   const [loading, setLoading] = useState(true)
   const [loaderKey, setLoaderKey] = useState(0)
   const [view, setView] = useState(resolveHashView)
   const [loaderVariant, setLoaderVariant] = useState(() =>
-    window.location.hash === '#student-portal' ? 'portal' : 'site'
+    window.location.hash === '#student-portal'
+      ? 'portal'
+      : window.location.hash === '#employee-portal'
+        ? 'employee'
+        : 'site'
   )
   const [admissionsOpen, setAdmissionsOpen] = useState(false)
   const [portalMode, setPortalMode] = useState(null)
@@ -75,7 +114,13 @@ export default function App() {
 
   const handleReplayLoader = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
-    setLoaderVariant(view === 'portal' ? 'portal' : 'site')
+    setLoaderVariant(
+      view === 'portal'
+        ? 'portal'
+        : view === 'employee'
+          ? 'employee'
+          : 'site'
+    )
     setLoaderKey((k) => k + 1)
     setLoading(true)
   }
@@ -91,7 +136,12 @@ export default function App() {
         targetHash !== '#home' &&
         targetHash !== '#about-us' &&
         targetHash !== '#academics' &&
-        targetHash !== '#admissions'
+        targetHash !== '#admissions' &&
+        targetHash !== '#facilities' &&
+        targetHash !== '#student-life' &&
+        targetHash !== '#gallery' &&
+        targetHash !== '#news-events' &&
+        targetHash !== '#contact-us'
       ) {
         const el = document.querySelector(targetHash)
         if (el) {
@@ -112,6 +162,15 @@ export default function App() {
     window.scrollTo({ top: 0 })
   }
 
+  const handleEnterEmployeePortal = () => {
+    setLoaderVariant('employee')
+    setLoaderKey((k) => k + 1)
+    setLoading(true)
+    setView('employee')
+    window.history.replaceState(null, '', '#employee-portal')
+    window.scrollTo({ top: 0 })
+  }
+
   const handleExitPortal = () => {
     setView('site')
     window.history.replaceState(null, '', '#home')
@@ -128,7 +187,9 @@ export default function App() {
             subtitle={
               loaderVariant === 'portal'
                 ? 'Welcome back, Ananya Thomas'
-                : 'Senior Secondary School'
+                : loaderVariant === 'employee'
+                  ? `Welcome back, ${portalState.profile.name}`
+                  : 'Senior Secondary School'
             }
             onComplete={() => setLoading(false)}
           />
@@ -137,6 +198,12 @@ export default function App() {
 
       {view === 'portal' ? (
         <StudentPortal
+          onExit={handleExitPortal}
+          onReplayLoader={handleReplayLoader}
+          ready={!loading}
+        />
+      ) : view === 'employee' ? (
+        <EmployeePortal
           onExit={handleExitPortal}
           onReplayLoader={handleReplayLoader}
           ready={!loading}
@@ -161,19 +228,48 @@ export default function App() {
           <main className="relative z-10 flex-1">
             {view === 'about' ? (
               <AboutPage
+                currentPage={ROUTE_LABELS[view]}
                 onGoHome={() => handleNavigate('site', '#home')}
                 onOpenStory={() => setStoryOpen(true)}
-                onExploreFacilities={() => handleNavigate('site', '#gallery')}
+                onExploreFacilities={() => handleNavigate('facilities', '#facilities')}
               />
             ) : view === 'academics' ? (
               <AcademicsPage
+                currentPage={ROUTE_LABELS[view]}
                 onGoHome={() => handleNavigate('site', '#home')}
                 onOpenAdmissions={() => setAdmissionsOpen(true)}
               />
             ) : view === 'admissions' ? (
               <AdmissionsPage
+                currentPage={ROUTE_LABELS[view]}
                 onGoHome={() => handleNavigate('site', '#home')}
                 onOpenAdmissions={() => setAdmissionsOpen(true)}
+              />
+            ) : view === 'facilities' ? (
+              <FacilitiesPage
+                currentPage={ROUTE_LABELS[view]}
+                onGoHome={() => handleNavigate('site', '#home')}
+              />
+            ) : view === 'student-life' ? (
+              <StudentLifePage
+                currentPage={ROUTE_LABELS[view]}
+                onGoHome={() => handleNavigate('site', '#home')}
+                onExploreGallery={() => handleNavigate('gallery', '#gallery')}
+              />
+            ) : view === 'gallery' ? (
+              <GalleryPage
+                currentPage={ROUTE_LABELS[view]}
+                onGoHome={() => handleNavigate('site', '#home')}
+              />
+            ) : view === 'news-events' ? (
+              <NewsEventsPage
+                currentPage={ROUTE_LABELS[view]}
+                onGoHome={() => handleNavigate('site', '#home')}
+              />
+            ) : view === 'contact' ? (
+              <ContactPage
+                currentPage={ROUTE_LABELS[view]}
+                onGoHome={() => handleNavigate('site', '#home')}
               />
             ) : (
               <>
@@ -238,6 +334,9 @@ export default function App() {
             mode={portalMode}
             onClose={() => setPortalMode(null)}
             onStudentLogin={handleEnterStudentPortal}
+            onEmployeeLogin={handleEnterEmployeePortal}
+            employeeName={portalState.profile.name}
+            employeeId={portalState.profile.empId}
           />
           <StoryModal open={storyOpen} onClose={() => setStoryOpen(false)} />
           <NoticeOrEventModal
