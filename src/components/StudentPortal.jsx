@@ -550,7 +550,7 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
             ))}
           </div>
 
-          <nav className="p-4 pt-6 space-y-2 relative z-10" aria-label="Portal Navigation">
+          <nav className="p-4 pt-6 space-y-1.5 relative z-10" aria-label="Portal Navigation">
             {SIDEBAR_TABS.map((tab) => {
               const Icon = tab.icon
               const active = activeTab === tab.id
@@ -559,20 +559,24 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
                   key={tab.id}
                   type="button"
                   onClick={() => selectTab(tab.id)}
-                  className={`relative w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
+                  className={`relative w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
                     active
-                      ? 'text-[#0c234b]'
-                      : 'text-slate-200 hover:text-white hover:bg-white/10'
+                      ? 'text-white font-semibold'
+                      : 'text-slate-200/90 hover:text-white hover:bg-white/10'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="portalActiveSidebar"
                       transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                      className="shimmer-sweep absolute inset-0 rounded-xl bg-gradient-to-r from-[#f8d573] via-[#f2c253] to-[#dfa12c] shadow-[0_8px_22px_rgba(242,194,83,0.34)]"
+                      className="absolute inset-0 rounded-xl bg-white/18 border border-white/25 shadow-[0_6px_18px_rgba(0,0,0,0.16)]"
                     />
                   )}
-                  <Icon className="relative z-10 w-4.5 h-4.5 shrink-0" />
+                  <Icon
+                    className={`relative z-10 w-4.5 h-4.5 shrink-0 ${
+                      active ? 'text-[#f2c253]' : 'text-slate-300'
+                    }`}
+                  />
                   <span className="relative z-10">{tab.label}</span>
                 </button>
               )
