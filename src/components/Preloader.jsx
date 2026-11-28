@@ -3,8 +3,9 @@ import { motion } from 'framer-motion'
 
 export function Preloader({ onComplete, variant = 'site', subtitle }) {
   const [progress, setProgress] = useState(0)
-  const isPortal = variant === 'portal' || variant === 'employee'
   const isEmployee = variant === 'employee'
+  const isPrincipal = variant === 'principal'
+  const isPortal = variant === 'portal' || isEmployee || isPrincipal
 
   useEffect(() => {
     const start = performance.now()
@@ -124,18 +125,22 @@ export function Preloader({ onComplete, variant = 'site', subtitle }) {
           transition={{ delay: 0.15, duration: 0.45 }}
         >
           <p className="text-[11px] uppercase tracking-[0.34em] text-[#f2c253] font-semibold mb-1.5">
-            {isEmployee
-              ? 'Faculty & Staff Connect'
-              : isPortal
-                ? 'Student Connect Portal'
-                : 'Est. Excellence in Education'}
+            {isPrincipal
+              ? 'Principal Executive Desk'
+              : isEmployee
+                ? 'Faculty & Staff Connect'
+                : isPortal
+                  ? 'Student Connect Portal'
+                  : 'Est. Excellence in Education'}
           </p>
           <h1 className="font-crest text-2xl sm:text-3xl font-bold tracking-wider text-white">
-            {isEmployee
-              ? 'EMPLOYEE PORTAL'
-              : isPortal
-                ? 'STUDENT PORTAL'
-                : 'MARY JESUS'}
+            {isPrincipal
+              ? 'PRINCIPAL PORTAL'
+              : isEmployee
+                ? 'EMPLOYEE PORTAL'
+                : isPortal
+                  ? 'STUDENT PORTAL'
+                  : 'MARY JESUS'}
           </h1>
           <p className="text-xs sm:text-sm tracking-[0.22em] text-slate-200/90 uppercase mt-1 font-medium">
             {subtitle || 'Senior Secondary School'}

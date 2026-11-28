@@ -12,6 +12,13 @@ import {
   INITIAL_BROADCASTS,
   INITIAL_EVENTS,
 } from './employeeData'
+import {
+  PRINCIPAL_PROFILE,
+  INITIAL_STAFF_DIRECTORY,
+  INITIAL_STUDENT_RECORDS,
+  INITIAL_APPROVALS,
+  PRINCIPAL_EVENTS_EXTRA,
+} from './principalData'
 
 const STORAGE_KEY = 'mjs_connected_portal_v1'
 const SYNC_EVENT = 'mjs-portal-sync'
@@ -19,12 +26,13 @@ const SYNC_EVENT = 'mjs-portal-sync'
 export function createInitialPortalState() {
   return {
     profile: { ...EMPLOYEE_PROFILE },
+    principalProfile: { ...PRINCIPAL_PROFILE },
     classes: EMPLOYEE_CLASSES.map((c) => ({ ...c })),
     schedule: TODAY_SCHEDULE.map((s) => ({ ...s })),
     assignments: INITIAL_ASSIGNMENTS.map((a) => ({ ...a })),
     resources: ACADEMIC_RESOURCES_LIST.map((r) => ({ ...r })),
     notices: EMPLOYEE_NOTICES.map((n) => ({ ...n })),
-    events: INITIAL_EVENTS.map((e) => ({ ...e })),
+    events: [PRINCIPAL_EVENTS_EXTRA, ...INITIAL_EVENTS].map((e) => ({ ...e })),
     rosters: JSON.parse(JSON.stringify(CLASS_ATTENDANCE_ROSTERS)),
     attendanceLogs: [],
     myAttendance: {
@@ -32,6 +40,9 @@ export function createInitialPortalState() {
       totalDays: 25,
       checkedInToday: false,
     },
+    staffDirectory: INITIAL_STAFF_DIRECTORY.map((s) => ({ ...s })),
+    studentRecords: INITIAL_STUDENT_RECORDS.map((s) => ({ ...s })),
+    approvals: INITIAL_APPROVALS.map((a) => ({ ...a })),
     tasks: INITIAL_TASKS.map((t) => ({ ...t })),
     broadcasts: INITIAL_BROADCASTS.map((b) => ({ ...b })),
     activities: RECENT_ACTIVITIES.map((a) => ({ ...a })),
@@ -48,6 +59,13 @@ export function loadPortalState() {
       ...fallback,
       ...parsed,
       profile: { ...fallback.profile, ...(parsed.profile || {}) },
+      principalProfile: {
+        ...fallback.principalProfile,
+        ...(parsed.principalProfile || {}),
+      },
+      staffDirectory: parsed.staffDirectory || fallback.staffDirectory,
+      studentRecords: parsed.studentRecords || fallback.studentRecords,
+      approvals: parsed.approvals || fallback.approvals,
       myAttendance: {
         ...fallback.myAttendance,
         ...(parsed.myAttendance || {}),

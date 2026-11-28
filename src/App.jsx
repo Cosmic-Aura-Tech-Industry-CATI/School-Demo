@@ -20,6 +20,7 @@ import { NewsEventsPage } from './components/NewsEventsPage'
 import { ContactPage } from './components/ContactPage'
 import { StudentPortal } from './components/StudentPortal'
 import { EmployeePortal } from './components/EmployeePortal'
+import { PrincipalPortal } from './components/PrincipalPortal'
 import { usePortalState } from './data/portalStore'
 import {
   AdmissionsModal,
@@ -32,6 +33,7 @@ function resolveHashView() {
   const hash = window.location.hash
   if (hash === '#student-portal') return 'portal'
   if (hash === '#employee-portal') return 'employee'
+  if (hash === '#principal-portal') return 'principal'
   if (hash === '#about-us' || hash === '#legacy' || hash === '#principal-message') {
     return 'about'
   }
@@ -86,7 +88,9 @@ export default function App() {
       ? 'portal'
       : window.location.hash === '#employee-portal'
         ? 'employee'
-        : 'site'
+        : window.location.hash === '#principal-portal'
+          ? 'principal'
+          : 'site'
   )
   const [admissionsOpen, setAdmissionsOpen] = useState(false)
   const [portalMode, setPortalMode] = useState(null)
@@ -119,7 +123,9 @@ export default function App() {
         ? 'portal'
         : view === 'employee'
           ? 'employee'
-          : 'site'
+          : view === 'principal'
+            ? 'principal'
+            : 'site'
     )
     setLoaderKey((k) => k + 1)
     setLoading(true)
@@ -171,6 +177,15 @@ export default function App() {
     window.scrollTo({ top: 0 })
   }
 
+  const handleEnterPrincipalPortal = () => {
+    setLoaderVariant('principal')
+    setLoaderKey((k) => k + 1)
+    setLoading(true)
+    setView('principal')
+    window.history.replaceState(null, '', '#principal-portal')
+    window.scrollTo({ top: 0 })
+  }
+
   const handleExitPortal = () => {
     setView('site')
     window.history.replaceState(null, '', '#home')
@@ -189,7 +204,9 @@ export default function App() {
                 ? 'Welcome back, Ananya Thomas'
                 : loaderVariant === 'employee'
                   ? `Welcome back, ${portalState.profile.name}`
-                  : 'Senior Secondary School'
+                  : loaderVariant === 'principal'
+                    ? `Welcome back, ${portalState.principalProfile.name}`
+                    : 'Senior Secondary School'
             }
             onComplete={() => setLoading(false)}
           />
@@ -204,6 +221,12 @@ export default function App() {
         />
       ) : view === 'employee' ? (
         <EmployeePortal
+          onExit={handleExitPortal}
+          onReplayLoader={handleReplayLoader}
+          ready={!loading}
+        />
+      ) : view === 'principal' ? (
+        <PrincipalPortal
           onExit={handleExitPortal}
           onReplayLoader={handleReplayLoader}
           ready={!loading}
@@ -335,8 +358,11 @@ export default function App() {
             onClose={() => setPortalMode(null)}
             onStudentLogin={handleEnterStudentPortal}
             onEmployeeLogin={handleEnterEmployeePortal}
+            onPrincipalLogin={handleEnterPrincipalPortal}
             employeeName={portalState.profile.name}
             employeeId={portalState.profile.empId}
+            principalId={portalState.principalProfile.empId}
+            principalEmail={portalState.principalProfile.email}
           />
           <StoryModal open={storyOpen} onClose={() => setStoryOpen(false)} />
           <NoticeOrEventModal

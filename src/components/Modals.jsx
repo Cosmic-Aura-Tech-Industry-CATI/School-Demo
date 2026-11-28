@@ -184,36 +184,78 @@ export function PortalModal({
   onClose,
   onStudentLogin,
   onEmployeeLogin,
+  onPrincipalLogin,
   employeeName = 'Mr. Amrit Awasthi',
   employeeId = 'MJ-EMP-2025-042',
+  principalId = 'MJ-PRI-2025-001',
+  principalEmail = 'principal@maryjesusschool.edu.in',
 }) {
   const [signedIn, setSignedIn] = useState(false)
   const [loginId, setLoginId] = useState('')
   const [password, setPassword] = useState('')
+  const [authError, setAuthError] = useState('')
   const isEmployee = mode === 'employee'
   const title = isEmployee ? 'Employee Portal Login' : 'Student Portal Login'
 
   const close = () => {
     setSignedIn(false)
+    setAuthError('')
     onClose()
+  }
+
+  const isPrincipalAccount = (rawId) => {
+    const val = rawId.trim().toLowerCase()
+    return (
+      val === principalId.toLowerCase() ||
+      val === principalEmail.toLowerCase() ||
+      val === 'principal' ||
+      val === 'dr.sharma@maryjesusschool.edu.in' ||
+      val === 'r.sharma@maryjesusschool.edu.in'
+    )
   }
 
   const handleSubmit = (e) => {
     e.preventDefault()
+    setAuthError('')
+
     if (mode === 'student' && onStudentLogin) {
       onClose()
       onStudentLogin()
       return
     }
-    if (isEmployee && onEmployeeLogin) {
-      onClose()
-      onEmployeeLogin()
-      return
+
+    if (isEmployee) {
+      if (isPrincipalAccount(loginId)) {
+        const pass = password.trim()
+        const validPrincipalPass =
+          pass === 'principal2025' || pass === 'maryjesus2025'
+        if (!validPrincipalPass) {
+          setAuthError('Invalid password for Principal account (use principal2025).')
+          return
+        }
+        if (onPrincipalLogin) {
+          setLoginId('')
+          setPassword('')
+          onClose()
+          onPrincipalLogin()
+          return
+        }
+      }
+
+      if (onEmployeeLogin) {
+        setLoginId('')
+        setPassword('')
+        onClose()
+        onEmployeeLogin()
+        return
+      }
     }
+
     setSignedIn(true)
   }
 
   const handleQuickDemo = () => {
+    setAuthError('')
     setLoginId(isEmployee ? employeeId : 'MJ-STU-2025-104')
     setPassword('maryjesus2025')
     if (mode === 'student' && onStudentLogin) {
@@ -270,11 +312,31 @@ export function PortalModal({
               type="password"
               required
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(e) => {
+                setPassword(e.target.value)
+                setAuthError('')
+              }}
               placeholder="••••••••"
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0c234b]/25 focus:border-[#0c234b]"
             />
           </div>
+          {authError && (
+            <p className="text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+              {authError}
+            </p>
+          )}
+          {isEmployee && (
+            <div className="rounded-xl bg-[#f4f7fb] border border-slate-200/80 px-3 py-2 text-[11px] text-[#3b527a] leading-relaxed">
+              <div>
+                <span className="font-bold text-[#0c234b]">Faculty:</span>{' '}
+                {employeeId} &bull; Pass: maryjesus2025
+              </div>
+              <div>
+                <span className="font-bold text-[#0c234b]">Principal:</span>{' '}
+                {principalId} ({principalEmail}) &bull; Pass: principal2025
+              </div>
+            </div>
+          )}
           <button
             type="submit"
             className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-[#0c234b] text-white font-semibold text-sm hover:bg-[#133267] transition-colors cursor-pointer"
