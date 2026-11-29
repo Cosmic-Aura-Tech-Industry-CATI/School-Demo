@@ -2749,14 +2749,14 @@ export function ReportsAndTasksModal({
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onClose}
-        className="fixed inset-0 z-50 bg-[#071633]/60 backdrop-blur-sm flex items-center justify-center p-4"
+        className="fixed inset-0 z-[80] bg-[#071633]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 12 }}
           onClick={(e) => e.stopPropagation()}
-          className="w-full max-w-3xl max-h-[88vh] overflow-y-auto bg-[#f6f9ff] rounded-3xl shadow-2xl border border-white p-5 sm:p-7 space-y-5"
+          className="w-full max-w-3xl max-h-[90dvh] overflow-y-auto overscroll-contain bg-[#f6f9ff] rounded-3xl shadow-2xl border border-white p-5 sm:p-7 space-y-5"
         >
           <div className="flex items-center justify-between gap-3 pb-3 border-b border-slate-200">
             <div className="flex items-center gap-2.5">

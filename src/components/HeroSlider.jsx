@@ -98,6 +98,7 @@ export function HeroSlider({ onOpenAdmissions, onOpenStory, ready }) {
             <img
               src={activeSlide.image}
               alt={`${activeSlide.titleLine1} ${activeSlide.titleLine2}`}
+              decoding="async"
               className="w-full h-full object-cover object-center animate-ken-burns select-none"
             />
           </motion.div>
@@ -198,7 +199,7 @@ export function HeroSlider({ onOpenAdmissions, onOpenStory, ready }) {
       {/* Main Content Container */}
       <motion.div
         style={{ y: contentParallaxY, opacity: contentOpacity }}
-        className="relative z-10 max-w-7xl mx-auto h-full px-5 sm:px-10 lg:px-16 flex items-center pb-14 sm:pb-16"
+        className="relative z-10 max-w-7xl mx-auto h-full px-5 md:pl-16 md:pr-10 lg:px-16 flex items-center pb-24 sm:pb-20"
       >
         <div className="max-w-2xl text-white">
           <AnimatePresence mode="wait">
@@ -219,14 +220,14 @@ export function HeroSlider({ onOpenAdmissions, onOpenStory, ready }) {
               </div>
 
               {/* Clean Editorial Serif Title */}
-              <h1 className="font-serif text-[34px] sm:text-[46px] lg:text-[54px] font-bold leading-[1.09] tracking-tight text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.28)]">
+              <h1 className="font-serif text-[30px] sm:text-[46px] lg:text-[54px] font-bold leading-[1.09] tracking-tight text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.28)]">
                 {activeSlide.titleLine1}
                 <br />
                 {activeSlide.titleLine2}
               </h1>
 
               {/* Single-line Pillars separated by middle dots */}
-              <p className="mt-3.5 text-sm sm:text-[16px] font-medium text-slate-100/90 tracking-wide">
+              <p className="mt-3 sm:mt-3.5 text-xs sm:text-[16px] font-medium text-slate-100/90 tracking-wide">
                 {activeSlide.pillars.join('  ·  ')}
               </p>
             </motion.div>
@@ -237,14 +238,14 @@ export function HeroSlider({ onOpenAdmissions, onOpenStory, ready }) {
             initial={{ opacity: 0, y: 14 }}
             animate={ready ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.2, duration: 0.5 }}
-            className="mt-6 sm:mt-7 flex flex-wrap items-center gap-3.5"
+            className="mt-5 sm:mt-7 flex flex-wrap items-center gap-3"
           >
             <button
               type="button"
               onClick={onOpenAdmissions}
-              className="shimmer-sweep inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-b from-[#f8d36b] to-[#dfa12c] text-[#0c234b] font-bold text-sm sm:text-[15px] shadow-[0_8px_22px_rgba(242,194,83,0.35)] hover:shadow-[0_12px_28px_rgba(242,194,83,0.5)] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer group"
+              className="shimmer-sweep inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-b from-[#f8d36b] to-[#dfa12c] text-[#0c234b] font-bold text-xs sm:text-[15px] shadow-[0_8px_22px_rgba(242,194,83,0.35)] hover:shadow-[0_12px_28px_rgba(242,194,83,0.5)] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer group"
             >
-              <GraduationCap className="w-4.5 h-4.5" />
+              <GraduationCap className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
               <span>Admissions Open</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </button>
@@ -252,7 +253,7 @@ export function HeroSlider({ onOpenAdmissions, onOpenStory, ready }) {
             <button
               type="button"
               onClick={onOpenStory}
-              className="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-[#0b234d]/65 backdrop-blur-md border border-white/35 text-white font-semibold text-sm sm:text-[15px] hover:bg-white/15 hover:border-white/60 hover:-translate-y-0.5 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-[#0b234d]/65 backdrop-blur-md border border-white/35 text-white font-semibold text-xs sm:text-[15px] hover:bg-white/15 hover:border-white/60 hover:-translate-y-0.5 transition-all cursor-pointer"
             >
               <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-white/15">
                 <Play className="w-3 h-3 fill-white text-white ml-0.5" />
@@ -263,24 +264,40 @@ export function HeroSlider({ onOpenAdmissions, onOpenStory, ready }) {
         </div>
       </motion.div>
 
-      {/* Side-by-Side Circular Slide Controls on Bottom Right matching Reference */}
-      <div className="flex items-center gap-2.5 absolute right-5 sm:right-8 lg:right-12 bottom-20 sm:bottom-24 z-20">
-        <button
-          type="button"
-          onClick={() => paginate(-1)}
-          aria-label="Previous campus slide"
-          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/85 hover:bg-white text-[#0c234b] shadow-lg backdrop-blur-md flex items-center justify-center transition-all hover:scale-105 cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" />
-        </button>
-        <button
-          type="button"
-          onClick={() => paginate(1)}
-          aria-label="Next campus slide"
-          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/85 hover:bg-white text-[#0c234b] shadow-lg backdrop-blur-md flex items-center justify-center transition-all hover:scale-105 cursor-pointer"
-        >
-          <ArrowRight className="w-4 h-4" />
-        </button>
+      {/* Bottom Controls Row: Mobile Dots + Slide Arrows */}
+      <div className="flex items-center justify-between md:justify-end gap-2.5 absolute inset-x-5 sm:left-auto sm:right-8 lg:right-12 bottom-14 sm:bottom-20 z-20">
+        <div className="flex md:hidden items-center gap-2">
+          {HERO_SLIDES.map((slide, idx) => (
+            <button
+              key={slide.id}
+              type="button"
+              onClick={() => goTo(idx)}
+              aria-label={`Slide ${slide.num}`}
+              className={`h-2 rounded-full transition-all cursor-pointer ${
+                idx === current ? 'w-6 bg-[#f2c253]' : 'w-2 bg-white/40'
+              }`}
+            />
+          ))}
+        </div>
+
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => paginate(-1)}
+            aria-label="Previous campus slide"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/85 hover:bg-white text-[#0c234b] shadow-lg backdrop-blur-md flex items-center justify-center transition-all hover:scale-105 cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => paginate(1)}
+            aria-label="Next campus slide"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/85 hover:bg-white text-[#0c234b] shadow-lg backdrop-blur-md flex items-center justify-center transition-all hover:scale-105 cursor-pointer"
+          >
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
       </div>
     </section>
   )

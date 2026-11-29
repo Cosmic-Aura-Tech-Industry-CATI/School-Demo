@@ -28,6 +28,7 @@ import {
 import { SchoolCrest } from './SchoolCrest'
 import { AmbientBackground } from './AmbientBackground'
 import { Reveal } from './Reveal'
+import { lockPageScroll } from '../utils/scrollLock'
 import {
   STUDENT_PROFILE,
   ATTENDANCE_DATA,
@@ -182,9 +183,29 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
 
   useEffect(() => {
     const onScroll = () => setShowTopBtn(window.scrollY > 360)
+    const onResize = () => {
+      if (window.innerWidth >= 1024) setMobileMenuOpen(false)
+    }
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    window.addEventListener('resize', onResize)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onResize)
+    }
   }, [])
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return
+    const unlockScroll = lockPageScroll()
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      unlockScroll()
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [mobileMenuOpen])
 
   const presentCount = useCountUp(livePresentDays, ready)
   const absentCount = useCountUp(liveAbsentDays, ready)
@@ -238,11 +259,11 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#e9f0fb] text-[#11264a] relative overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-[#e9f0fb] text-[#11264a] relative overflow-x-clip">
       {/* Website-matched Scroll Progress Gold Line */}
       <motion.div
         style={{ scaleX }}
-        className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#f2c253] via-[#fae08a] to-[#dfa12c] origin-left z-[60] pointer-events-none"
+        className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#f2c253] via-[#fae08a] to-[#dfa12c] origin-left z-[90] pointer-events-none"
       />
 
       {/* Light Blurred School Campus Photo + Ambient Effects Backdrop */}
@@ -251,7 +272,8 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
           style={{ y: bgPhotoY }}
           src="/images/hero-campus.jpg"
           alt=""
-          className="w-full h-[112%] -top-[4%] relative object-cover object-center blur-[15px] scale-110 brightness-[1.12] saturate-[0.9] opacity-55 select-none"
+          decoding="async"
+          className="transform-gpu w-full h-[112%] -top-[4%] relative object-cover object-center blur-[8px] md:blur-[14px] scale-110 brightness-[1.12] saturate-[0.9] opacity-55 select-none"
         />
 
         {/* Light airy frosted wash keeping backdrop bright and serene */}
@@ -285,14 +307,14 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
       <AmbientBackground />
 
       {/* Top Glass Header */}
-      <header className="sticky top-0 z-40 bg-white/62 backdrop-blur-2xl border-b border-white/80 shadow-[0_6px_26px_rgba(12,35,75,0.07)]">
-        <div className="px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      <header className="sticky top-0 z-40 bg-white/75 backdrop-blur-2xl border-b border-white/80 shadow-[0_6px_26px_rgba(12,35,75,0.07)]">
+        <div className="px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-3">
           {/* Left Branding + Student Portal Pill */}
-          <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
+          <div className="flex items-center gap-2 sm:gap-4 min-w-0 flex-1">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="lg:hidden p-2 rounded-lg text-[#0c234b] hover:bg-white/80 transition-colors cursor-pointer"
+              className="lg:hidden p-2 rounded-lg text-[#0c234b] hover:bg-white/80 transition-colors cursor-pointer shrink-0"
               aria-label="Toggle portal menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -301,10 +323,10 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
             <button
               type="button"
               onClick={onExit}
-              className="flex items-center gap-2.5 text-left group cursor-pointer shrink-0"
+              className="flex items-center gap-2 sm:gap-2.5 text-left group cursor-pointer shrink-0"
               title="Return to School Website"
             >
-              <SchoolCrest className="w-10 h-10 sm:w-11 sm:h-11 transition-transform duration-300 group-hover:scale-105" />
+              <SchoolCrest className="w-9 h-9 sm:w-11 sm:h-11 transition-transform duration-300 group-hover:scale-105" />
               <div className="leading-tight hidden sm:block">
                 <div className="font-serif text-base sm:text-[18px] font-bold text-[#0c234b]">
                   Mary Jesus
@@ -317,14 +339,14 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
 
             <span className="hidden sm:block h-7 w-px bg-slate-200/90" />
 
-            <div className="shimmer-sweep inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#102c5e] text-white text-xs sm:text-[13px] font-semibold shadow-sm shrink-0">
-              <GraduationCap className="w-4 h-4 text-[#f2c253]" />
-              <span>Student Portal</span>
+            <div className="shimmer-sweep inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-[#102c5e] text-white text-[11px] sm:text-[13px] font-semibold shadow-sm min-w-0">
+              <GraduationCap className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#f2c253] shrink-0" />
+              <span className="truncate">Student Portal</span>
             </div>
           </div>
 
           {/* Right Notifications + Student Profile */}
-          <div className="flex items-center gap-2 sm:gap-4 relative">
+          <div className="flex items-center gap-1.5 sm:gap-4 relative shrink-0">
             {/* Notification Bell */}
             <div className="relative">
               <button
@@ -346,7 +368,7 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
                     initial={{ opacity: 0, y: 8, scale: 0.97 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.97 }}
-                    className="absolute right-0 mt-2 w-72 sm:w-80 bg-white/95 backdrop-blur-xl rounded-2xl shadow-xl border border-white/90 p-3 z-50"
+                    className="absolute right-0 mt-2 w-72 sm:w-80 max-w-[calc(100vw-1.5rem)] bg-white/95 backdrop-blur-xl rounded-2xl shadow-xl border border-white/90 p-3 z-50"
                   >
                     <div className="flex items-center justify-between px-2 pb-2 border-b border-slate-100">
                       <span className="text-xs font-bold uppercase tracking-wider text-[#0c234b]">
@@ -422,7 +444,7 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
                     initial={{ opacity: 0, y: 8, scale: 0.97 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.97 }}
-                    className="absolute right-0 mt-2 w-64 bg-white/95 backdrop-blur-xl rounded-2xl shadow-xl border border-white/90 p-2 z-50"
+                    className="absolute right-0 mt-2 w-64 max-w-[calc(100vw-1.5rem)] bg-white/95 backdrop-blur-xl rounded-2xl shadow-xl border border-white/90 p-2 z-50"
                   >
                     <div className="px-3 py-2.5 border-b border-slate-100">
                       <p className="text-xs font-bold text-[#0c234b]">
@@ -469,7 +491,7 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
         </div>
 
         {/* Mobile Horizontal Pill Nav */}
-        <div className="lg:hidden px-4 pb-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <div className="lg:hidden px-3 sm:px-6 pt-1.5 pb-3 border-t border-slate-100/75 flex items-center gap-2.5 overflow-x-auto no-scrollbar">
           {SIDEBAR_TABS.map((tab) => {
             const Icon = tab.icon
             const active = activeTab === tab.id
@@ -605,89 +627,8 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
           </div>
         </aside>
 
-        {/* Mobile Slide-Over Sidebar Drawer */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 z-50 bg-[#071633]/55 backdrop-blur-xs lg:hidden"
-            >
-              <motion.div
-                initial={{ x: '-100%' }}
-                animate={{ x: 0 }}
-                exit={{ x: '-100%' }}
-                transition={{ duration: 0.25, ease: 'easeOut' }}
-                onClick={(e) => e.stopPropagation()}
-                className="w-64 h-full bg-gradient-to-b from-[#0b234d] to-[#081a39] text-white p-5 flex flex-col justify-between shadow-2xl"
-              >
-                <div>
-                  <div className="flex items-center justify-between pb-4 border-b border-white/10">
-                    <span className="font-crest text-sm font-bold tracking-wider text-[#f2c253]">
-                      STUDENT MENU
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="p-1 text-white/80 hover:text-white"
-                    >
-                      <X className="w-5 h-5" />
-                    </button>
-                  </div>
-                  <div className="mt-4 space-y-1.5">
-                    {SIDEBAR_TABS.map((tab) => {
-                      const Icon = tab.icon
-                      const active = activeTab === tab.id
-                      return (
-                        <button
-                          key={tab.id}
-                          type="button"
-                          onClick={() => selectTab(tab.id)}
-                          className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold ${
-                            active
-                              ? 'bg-gradient-to-r from-[#f8d573] to-[#dfa12c] text-[#0c234b]'
-                              : 'text-slate-200 hover:bg-white/10'
-                          }`}
-                        >
-                          <Icon className="w-4 h-4" />
-                          <span>{tab.label}</span>
-                        </button>
-                      )
-                    })}
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  {onReplayLoader && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMobileMenuOpen(false)
-                        onReplayLoader()
-                      }}
-                      className="w-full flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 text-xs font-semibold text-[#f9d877]"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                      <span>Replay Intro Screen</span>
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={onExit}
-                    className="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/10 text-xs font-semibold text-white"
-                  >
-                    <ArrowLeft className="w-4 h-4 text-[#f2c253]" />
-                    <span>Back to School Website</span>
-                  </button>
-                </div>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
         {/* Main Content Canvas */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-7 max-w-[1400px] w-full mx-auto">
+        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-7 max-w-[1400px] w-full mx-auto">
           <AnimatePresence mode="wait">
             {activeTab === 'attendance' && (
               <motion.div
@@ -860,7 +801,7 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
                           {assignments.map((item) => (
                             <div
                               key={item.id}
-                              className="py-3 px-2 -mx-2 rounded-xl flex items-center justify-between gap-3 hover:bg-white/55 transition-colors group/row"
+                              className="py-3 px-2 rounded-xl flex items-center justify-between gap-3 hover:bg-white/55 transition-colors group/row"
                             >
                               <div className="flex items-center gap-3 min-w-0">
                                 <span className="w-9 h-9 rounded-xl bg-[#fef6e4] text-[#d69620] group-hover/row:bg-[#0c234b] group-hover/row:text-[#f2c253] group-hover/row:scale-105 flex items-center justify-center shrink-0 transition-all duration-300">
@@ -922,7 +863,7 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
                               key={notice.id}
                               type="button"
                               onClick={() => selectTab('notice')}
-                              className="w-full py-3 flex items-start gap-2.5 text-left hover:bg-white/55 -mx-2 px-2 rounded-xl transition-colors cursor-pointer group/row"
+                              className="w-full py-3 flex items-start gap-2.5 text-left hover:bg-white/55 px-2 rounded-xl transition-colors cursor-pointer group/row"
                             >
                               <span className="w-2.5 h-2.5 rounded-full bg-[#e6a62e] group-hover/row:scale-125 group-hover/row:bg-[#0c234b] transition-all mt-1.5 shrink-0" />
                               <div>
@@ -969,7 +910,7 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
                               key={ev.id}
                               type="button"
                               onClick={() => selectTab('events')}
-                              className="w-full py-3.5 flex items-center gap-3.5 text-left hover:bg-white/55 -mx-2 px-2 rounded-xl transition-colors cursor-pointer group/row"
+                              className="w-full py-3.5 flex items-center gap-3.5 text-left hover:bg-white/55 px-2 rounded-xl transition-colors cursor-pointer group/row"
                             >
                               <div className="w-12 h-12 rounded-xl bg-[#fef6e4] border border-[#f5dfa9] group-hover/row:bg-[#0c234b] group-hover/row:border-[#0c234b] flex flex-col items-center justify-center shrink-0 transition-colors duration-300">
                                 <span className="text-[11px] font-bold text-[#b87b12] group-hover/row:text-[#f2c253] uppercase leading-none">
@@ -1272,6 +1213,92 @@ export function StudentPortal({ onExit, onReplayLoader, ready = true }) {
           </AnimatePresence>
         </main>
       </div>
+
+      {/* Mobile Slide-Over Sidebar Drawer (Outside z-10 stacking context so it layers cleanly above header) */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setMobileMenuOpen(false)}
+            className="fixed inset-0 z-[75] bg-[#071633]/60 backdrop-blur-xs lg:hidden"
+          >
+            <motion.div
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-72 max-w-[82vw] h-dvh overflow-y-auto overscroll-contain bg-gradient-to-b from-[#0b234d] to-[#081a39] text-white p-5 flex flex-col justify-between gap-6 shadow-2xl"
+            >
+              <div>
+                <div className="flex items-center justify-between pb-4 border-b border-white/10">
+                  <span className="font-crest text-sm font-bold tracking-wider text-[#f2c253]">
+                    STUDENT MENU
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10 cursor-pointer"
+                    aria-label="Close portal menu"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+                <div className="mt-4 space-y-1.5">
+                  {SIDEBAR_TABS.map((tab) => {
+                    const Icon = tab.icon
+                    const active = activeTab === tab.id
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => selectTab(tab.id)}
+                        className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
+                          active
+                            ? 'bg-white/18 border border-white/25 text-white shadow-[0_6px_18px_rgba(0,0,0,0.16)]'
+                            : 'text-slate-200 hover:bg-white/10'
+                        }`}
+                      >
+                        <Icon
+                          className={`w-4 h-4 shrink-0 ${
+                            active ? 'text-[#f2c253]' : 'text-slate-300'
+                          }`}
+                        />
+                        <span>{tab.label}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+              <div className="space-y-2 pt-3 border-t border-white/10">
+                {onReplayLoader && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false)
+                      onReplayLoader()
+                    }}
+                    className="w-full flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-[#f9d877] cursor-pointer"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>Replay Intro Screen</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={onExit}
+                  className="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white cursor-pointer"
+                >
+                  <ArrowLeft className="w-4 h-4 text-[#f2c253]" />
+                  <span>Back to School Website</span>
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Smooth Back-to-Top Floating Button */}
       <AnimatePresence>

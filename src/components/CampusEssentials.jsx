@@ -6,7 +6,7 @@ import { Reveal } from './Reveal'
 
 function AnimatedCounter({ value, suffix }) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, amount: 0.4 })
+  const inView = useInView(ref, { once: true, amount: 'some' })
   const [count, setCount] = useState(0)
 
   useEffect(() => {

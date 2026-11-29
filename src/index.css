@@ -17,49 +17,107 @@
   --color-ice-100: #e9eff8;
 }
 
-html {
+html,
+body {
   scroll-behavior: smooth;
   font-family: var(--font-sans);
-}
-
-body {
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   background-color: #f4f7fb;
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* Shimmer sweep on primary buttons */
-@keyframes shimmerSweep {
-  0% {
+@layer components {
+  /* Shimmer sweep on primary buttons */
+  @keyframes shimmerSweep {
+    0% {
+      transform: translateX(-120%) skewX(-18deg);
+    }
+    100% {
+      transform: translateX(220%) skewX(-18deg);
+    }
+  }
+
+  .shimmer-sweep {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer-sweep::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.42),
+      transparent
+    );
     transform: translateX(-120%) skewX(-18deg);
+    transition: transform 0.65s ease;
+    pointer-events: none;
   }
-  100% {
-    transform: translateX(220%) skewX(-18deg);
+
+  .shimmer-sweep:hover::after {
+    animation: shimmerSweep 0.85s ease forwards;
   }
-}
 
-.shimmer-sweep {
-  position: relative;
-  overflow: hidden;
-}
+  /* Subtle dot-grid background texture */
+  .bg-subtle-grid {
+    background-image: radial-gradient(rgba(12, 35, 75, 0.065) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
 
-.shimmer-sweep::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 45%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.42),
-    transparent
-  );
-  transform: translateX(-120%) skewX(-18deg);
-  transition: transform 0.65s ease;
-  pointer-events: none;
-}
+  /* Frosted glass card over light blurred campus backdrop (lighter blur on mobile GPUs) */
+  .portal-glass-card {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.48) 100%
+    );
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow:
+      0 14px 32px rgba(12, 35, 75, 0.085),
+      inset 0 1px 1px rgba(255, 255, 255, 0.92);
+    transition:
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.3s ease,
+      background 0.3s ease;
+  }
 
-.shimmer-sweep:hover::after {
-  animation: shimmerSweep 0.85s ease forwards;
+  @media (min-width: 768px) {
+    .portal-glass-card {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.62) 0%,
+        rgba(255, 255, 255, 0.4) 100%
+      );
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      box-shadow:
+        0 18px 44px rgba(12, 35, 75, 0.095),
+        inset 0 1px 1px rgba(255, 255, 255, 0.92);
+    }
+  }
+
+  @media (hover: hover) {
+    .portal-glass-card:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 255, 255, 0.48) 100%
+      );
+      border-color: rgba(242, 194, 83, 0.68);
+      box-shadow:
+        0 22px 50px rgba(12, 35, 75, 0.13),
+        inset 0 1px 1px rgba(255, 255, 255, 1);
+    }
+  }
 }
 
 /* Slow Ken Burns drift on active hero slide */
@@ -74,6 +132,7 @@ body {
 
 .animate-ken-burns {
   animation: gentleKenBurns 8.5s ease-out forwards;
+  will-change: transform;
 }
 
 /* Subtle ambient background drift */
@@ -97,49 +156,21 @@ body {
 
 .animate-ambient-slow {
   animation: ambientFloatSlow 14s ease-in-out infinite;
+  will-change: transform;
 }
 
 .animate-ambient-reverse {
   animation: ambientFloatReverse 18s ease-in-out infinite;
+  will-change: transform;
 }
 
-/* Subtle dot-grid background texture */
-.bg-subtle-grid {
-  background-image: radial-gradient(rgba(12, 35, 75, 0.065) 1px, transparent 1px);
-  background-size: 26px 26px;
-}
-
-/* Frosted glass card over light blurred campus backdrop */
-.portal-glass-card {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.58) 0%,
-    rgba(255, 255, 255, 0.36) 100%
-  );
-  backdrop-filter: blur(26px) saturate(170%);
-  -webkit-backdrop-filter: blur(26px) saturate(170%);
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  box-shadow:
-    0 18px 44px rgba(12, 35, 75, 0.095),
-    inset 0 1px 1px rgba(255, 255, 255, 0.92);
-  transition:
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.3s ease,
-    background 0.3s ease;
-}
-
-.portal-glass-card:hover {
-  transform: translateY(-3px);
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.68) 0%,
-    rgba(255, 255, 255, 0.46) 100%
-  );
-  border-color: rgba(242, 194, 83, 0.68);
-  box-shadow:
-    0 22px 50px rgba(12, 35, 75, 0.13),
-    inset 0 1px 1px rgba(255, 255, 255, 1);
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-ambient-slow,
+  .animate-ambient-reverse,
+  .shimmer-sweep:hover::after {
+    animation: none !important;
+  }
 }
 
 .no-scrollbar::-webkit-scrollbar {

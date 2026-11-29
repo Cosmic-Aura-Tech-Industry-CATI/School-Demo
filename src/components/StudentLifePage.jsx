@@ -100,7 +100,7 @@ export function StudentLifePage({
       {/* Student Life Hero Banner (Unified Theme) */}
       <section
         ref={heroRef}
-        className="relative h-[280px] sm:h-[320px] lg:h-[350px] overflow-hidden bg-[#0a2147]"
+        className="relative min-h-[285px] sm:min-h-[320px] lg:min-h-[350px] pt-10 pb-16 sm:pt-12 sm:pb-20 flex items-center overflow-hidden bg-[#0a2147]"
       >
         <motion.div
           style={{ y: bannerY }}
@@ -133,7 +133,7 @@ export function StudentLifePage({
           />
         </svg>
 
-        <div className="relative z-10 max-w-7xl mx-auto h-full px-5 sm:px-8 lg:px-10 flex items-center pb-8">
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-10">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -251,7 +251,7 @@ export function StudentLifePage({
                   <span className="w-8 h-8 rounded-lg bg-[#e9f1fc] text-[#143772] group-hover:bg-[#0c234b] group-hover:text-[#f2c253] flex items-center justify-center shrink-0 transition-colors">
                     <Icon className="w-4 h-4 stroke-[1.8]" />
                   </span>
-                  <span className="text-[13px] font-bold text-[#0c234b] whitespace-nowrap">
+                  <span className="text-xs sm:text-[13px] font-bold text-[#0c234b] leading-tight">
                     {club.label}
                   </span>
                 </div>

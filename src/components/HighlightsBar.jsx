@@ -20,16 +20,16 @@ export function HighlightsBar({ ready = true }) {
   return (
     <section
       id="highlights"
-      className="relative z-30 -mt-10 sm:-mt-12 px-4 sm:px-6 lg:px-8"
+      className="relative z-30 -mt-8 sm:-mt-12 px-4 sm:px-6 lg:px-8"
       aria-label="Core School Pillars"
     >
       <motion.div
         initial={{ opacity: 0, y: 22 }}
         animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
         transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-        className="max-w-7xl mx-auto bg-white/75 backdrop-blur-xl rounded-2xl shadow-[0_14px_40px_rgba(12,35,75,0.12)] border border-white/90 px-3 py-3 sm:px-6 sm:py-4"
+        className="max-w-7xl mx-auto bg-white/80 backdrop-blur-lg md:backdrop-blur-xl rounded-2xl shadow-[0_14px_40px_rgba(12,35,75,0.12)] border border-white/90 px-3.5 py-3.5 sm:px-6 sm:py-4"
       >
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-0 lg:divide-x lg:divide-[#0c234b]/10">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-1 lg:gap-0 lg:divide-x lg:divide-[#0c234b]/10">
           {FEATURE_PILLARS.map((pillar, idx) => {
             const Icon = ICON_MAP[pillar.icon]
             const words = pillar.label.split(' ')

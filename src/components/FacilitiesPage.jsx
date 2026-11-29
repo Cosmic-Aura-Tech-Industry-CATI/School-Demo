@@ -41,7 +41,7 @@ export function FacilitiesPage({ onGoHome, currentPage = 'Facilities' }) {
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '16%'])
 
   return (
-    <div id="facilities" className="relative overflow-hidden">
+    <div id="facilities" className="relative overflow-x-clip">
       {/* Unified Hero + Atmospheric Glass Cards Backdrop */}
       <section ref={heroRef} className="relative pt-12 sm:pt-16 pb-20 sm:pb-24">
         {/* Scroll-Parallax Campus Backdrop fading softly into ice mist */}
@@ -143,6 +143,8 @@ export function FacilitiesPage({ onGoHome, currentPage = 'Facilities' }) {
                         <img
                           src={item.image}
                           alt={item.title}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                       ) : (

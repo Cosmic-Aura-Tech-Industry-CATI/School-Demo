@@ -54,7 +54,7 @@ const CAMPUS_ICONS = {
 
 function CountUpStat({ value, suffix }) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, amount: 0.4 })
+  const inView = useInView(ref, { once: true, amount: 'some' })
   const [count, setCount] = useState(0)
 
   useEffect(() => {
@@ -102,7 +102,7 @@ export function AboutPage({
       {/* Page Hero Banner */}
       <section
         ref={heroRef}
-        className="relative h-[280px] sm:h-[320px] lg:h-[350px] overflow-hidden bg-[#0a2147]"
+        className="relative min-h-[285px] sm:min-h-[320px] lg:min-h-[350px] pt-10 pb-16 sm:pt-12 sm:pb-20 flex items-center overflow-hidden bg-[#0a2147]"
       >
         <motion.div
           style={{ y: bannerY }}
@@ -133,7 +133,7 @@ export function AboutPage({
         />
 
         {/* Hero Copy + Breadcrumb */}
-        <div className="relative z-10 max-w-7xl mx-auto h-full px-5 sm:px-8 lg:px-10 flex items-center pb-8">
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-10">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -390,6 +390,8 @@ export function AboutPage({
                 <img
                   src={PRINCIPAL_MESSAGE.photo}
                   alt={PRINCIPAL_MESSAGE.name}
+                  loading="lazy"
+                  decoding="async"
                   className="w-28 h-32 sm:w-32 sm:h-36 rounded-xl object-cover shadow-md border-2 border-white shrink-0"
                 />
 
@@ -519,6 +521,8 @@ export function AboutPage({
                       <img
                         src={item.image}
                         alt={item.label}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>

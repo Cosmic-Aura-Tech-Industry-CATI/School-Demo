@@ -47,7 +47,7 @@ export function NewsEventsPage({ onGoHome, currentPage = 'News & Events' }) {
     : LATEST_NEWS_ITEMS
 
   return (
-    <div id="news-events" className="relative overflow-hidden">
+    <div id="news-events" className="relative overflow-x-clip">
       {/* Unified Atmospheric Hero + Floating Glass Cards Backdrop */}
       <section ref={heroRef} className="relative pt-14 sm:pt-18 pb-20 sm:pb-24">
         <div className="absolute inset-x-0 top-0 h-[500px] sm:h-[540px] overflow-hidden pointer-events-none">
@@ -169,12 +169,14 @@ export function NewsEventsPage({ onGoHome, currentPage = 'News & Events' }) {
                         onClick={() =>
                           setActiveDetail({ kind: 'news', data: item })
                         }
-                        className="w-full py-3.5 px-2 -mx-2 rounded-xl flex flex-col sm:flex-row gap-4 text-left hover:bg-white/60 transition-colors cursor-pointer group"
+                        className="w-full py-3.5 px-2.5 rounded-xl flex flex-col sm:flex-row gap-4 text-left hover:bg-white/60 transition-colors cursor-pointer group"
                       >
                         <div className="w-full sm:w-40 h-32 sm:h-24 rounded-xl overflow-hidden shrink-0 border border-white shadow-xs bg-slate-100">
                           <img
                             src={item.image}
                             alt={item.title}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                           />
                         </div>
@@ -240,7 +242,7 @@ export function NewsEventsPage({ onGoHome, currentPage = 'News & Events' }) {
                           onClick={() =>
                             setActiveDetail({ kind: 'event', data: ev })
                           }
-                          className="w-full py-4 px-2.5 -mx-2.5 rounded-xl flex items-center justify-between gap-4 text-left hover:bg-white/60 transition-colors cursor-pointer group"
+                          className="w-full py-4 px-2.5 rounded-xl flex items-center justify-between gap-4 text-left hover:bg-white/60 transition-colors cursor-pointer group"
                         >
                           <div className="flex items-center gap-3.5 min-w-0">
                             <div className="w-12 h-13 rounded-xl bg-[#eef3fb] border border-white group-hover:bg-[#0c234b] flex flex-col items-center justify-center shrink-0 transition-colors duration-300">
@@ -314,7 +316,7 @@ export function NewsEventsPage({ onGoHome, currentPage = 'News & Events' }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 14, scale: 0.96 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg bg-white/95 backdrop-blur-xl rounded-2xl border border-white shadow-2xl overflow-hidden"
+              className="w-full max-w-lg max-h-[90dvh] overflow-y-auto bg-white/95 backdrop-blur-xl rounded-2xl border border-white shadow-2xl"
             >
               <div className="bg-gradient-to-r from-[#0c234b] to-[#163a74] px-6 py-4 text-white flex items-start justify-between gap-4">
                 <div>

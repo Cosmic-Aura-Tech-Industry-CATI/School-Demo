@@ -17,19 +17,19 @@ export function AmbientBackground() {
       {/* Soft sky-blue floating aura top-left */}
       <motion.div
         style={{ y: topOrbY }}
-        className="absolute -top-24 -left-24 w-[460px] h-[460px] rounded-full bg-[#c9ddf9]/45 blur-[110px] animate-ambient-slow"
+        className="transform-gpu absolute -top-20 -left-20 w-56 h-56 sm:w-[440px] sm:h-[440px] rounded-full bg-[#c9ddf9]/45 blur-[48px] md:blur-[95px] animate-ambient-slow"
       />
 
       {/* Soft warm gold glow mid-right */}
       <motion.div
         style={{ y: goldOrbY }}
-        className="absolute top-[38%] -right-28 w-[420px] h-[420px] rounded-full bg-[#f4cc6c]/20 blur-[120px] animate-ambient-reverse"
+        className="transform-gpu absolute top-[38%] -right-24 w-56 h-56 sm:w-[400px] sm:h-[400px] rounded-full bg-[#f4cc6c]/20 blur-[50px] md:blur-[100px] animate-ambient-reverse"
       />
 
       {/* Deep slate-blue ambient halo lower-left */}
       <motion.div
         style={{ y: midOrbY }}
-        className="absolute bottom-[10%] -left-20 w-[480px] h-[480px] rounded-full bg-[#b9d0f2]/35 blur-[120px] animate-ambient-slow"
+        className="transform-gpu absolute bottom-[10%] -left-16 w-60 h-60 sm:w-[460px] sm:h-[460px] rounded-full bg-[#b9d0f2]/35 blur-[50px] md:blur-[100px] animate-ambient-slow"
       />
     </div>
   )

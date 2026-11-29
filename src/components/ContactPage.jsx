@@ -83,7 +83,7 @@ export function ContactPage({ onGoHome, currentPage = 'Contact' }) {
       {/* Contact Hero Banner */}
       <section
         ref={heroRef}
-        className="relative h-[265px] sm:h-[300px] lg:h-[330px] overflow-hidden bg-[#0a2147]"
+        className="relative min-h-[265px] sm:min-h-[300px] lg:min-h-[330px] pt-10 pb-16 sm:pt-12 sm:pb-20 flex items-center overflow-hidden bg-[#0a2147]"
       >
         <motion.div
           style={{ y: bannerY }}
@@ -142,7 +142,7 @@ export function ContactPage({ onGoHome, currentPage = 'Contact' }) {
           ))}
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto h-full px-5 sm:px-8 lg:px-10 flex items-center pb-8">
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-10">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}

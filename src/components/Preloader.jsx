@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
+import { lockPageScroll } from '../utils/scrollLock'
 
 export function Preloader({ onComplete, variant = 'site', subtitle }) {
   const [progress, setProgress] = useState(0)
@@ -29,6 +30,10 @@ export function Preloader({ onComplete, variant = 'site', subtitle }) {
     return () => cancelAnimationFrame(rafId)
   }, [onComplete, isPortal])
 
+  useEffect(() => {
+    return lockPageScroll()
+  }, [])
+
   return (
     <motion.div
       initial={{ opacity: isPortal ? 0 : 1 }}
@@ -38,13 +43,21 @@ export function Preloader({ onComplete, variant = 'site', subtitle }) {
         opacity: 0.96,
         transition: { duration: 0.65, ease: [0.76, 0, 0.24, 1] },
       }}
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-gradient-to-br from-[#071633] via-[#0c234b] to-[#123168] text-white px-6 overflow-hidden select-none"
-      aria-label={isPortal ? 'Loading Student Portal' : 'Loading Mary Jesus Senior Secondary School'}
+      className="fixed inset-0 h-dvh z-[100] flex flex-col items-center justify-center bg-gradient-to-br from-[#071633] via-[#0c234b] to-[#123168] text-white px-5 sm:px-6 overflow-hidden select-none"
+      aria-label={
+        isPrincipal
+          ? 'Loading Principal Portal'
+          : isEmployee
+            ? 'Loading Employee Portal'
+            : isPortal
+              ? 'Loading Student Portal'
+              : 'Loading Mary Jesus Senior Secondary School'
+      }
     >
       <motion.div
         animate={{ scale: [1, 1.12, 1], opacity: [0.22, 0.36, 0.22] }}
         transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute w-[420px] h-[420px] rounded-full bg-[#f2c253]/20 blur-[90px] pointer-events-none"
+        className="absolute w-64 h-64 sm:w-[420px] sm:h-[420px] rounded-full bg-[#f2c253]/20 blur-[70px] sm:blur-[90px] pointer-events-none"
       />
 
       <motion.div

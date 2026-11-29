@@ -104,11 +104,11 @@ export function CampusGallerySlider() {
         {/* Scroll-Scaled Sliding Carousel */}
         <motion.div
           style={{ scale: frameScale }}
-          className="relative rounded-3xl overflow-hidden bg-[#0c234b] shadow-[0_20px_50px_rgba(12,35,75,0.14)] border border-white/80"
+          className="transform-gpu relative rounded-3xl overflow-hidden bg-[#0c234b] shadow-[0_20px_50px_rgba(12,35,75,0.14)] border border-white/80"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          <div className="relative h-[290px] sm:h-[420px] lg:h-[470px] overflow-hidden">
+          <div className="relative h-[320px] sm:h-[420px] lg:h-[470px] overflow-hidden">
             <AnimatePresence initial={false} custom={direction} mode="sync">
               <motion.div
                 key={active.id}
@@ -122,6 +122,8 @@ export function CampusGallerySlider() {
                 <img
                   src={active.image}
                   alt={active.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#081936]/90 via-[#081936]/20 to-transparent" />
@@ -164,8 +166,8 @@ export function CampusGallerySlider() {
           </div>
 
           {/* Thumbnail Strip */}
-          <div className="bg-white/95 backdrop-blur-sm p-3 sm:p-4 border-t border-slate-200/70">
-            <div className="grid grid-cols-5 gap-2 sm:gap-3">
+          <div className="bg-white/95 backdrop-blur-sm p-2.5 sm:p-4 border-t border-slate-200/70">
+            <div className="grid grid-cols-5 gap-1.5 sm:gap-3">
               {filtered.map((item, idx) => {
                 const isCurrent = idx === safeIndex
                 return (
@@ -173,7 +175,7 @@ export function CampusGallerySlider() {
                     key={item.id}
                     type="button"
                     onClick={() => setSlide([idx, idx > safeIndex ? 1 : -1])}
-                    className={`relative rounded-xl overflow-hidden h-14 sm:h-20 transition-all cursor-pointer ${
+                    className={`relative rounded-xl overflow-hidden h-12 sm:h-20 transition-all cursor-pointer ${
                       isCurrent
                         ? 'ring-2 ring-[#dfa12c] ring-offset-2 scale-[1.02]'
                         : 'opacity-65 hover:opacity-100'
@@ -182,6 +184,8 @@ export function CampusGallerySlider() {
                     <img
                       src={item.image}
                       alt={item.title}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                   </button>

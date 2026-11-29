@@ -18,7 +18,7 @@ export function InfoCardsSection({
   return (
     <section
       id="about"
-      className="relative pt-10 sm:pt-12 pb-16 sm:pb-20 overflow-hidden"
+      className="relative pt-12 sm:pt-14 pb-16 sm:pb-20 overflow-hidden"
     >
       {/* Subtle School Crest Watermark in background like reference */}
       <div
@@ -29,14 +29,16 @@ export function InfoCardsSection({
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-7 items-stretch">
           {/* Left: Clean Editorial About Block matching Reference */}
-          <Reveal delay={0.05} className="lg:col-span-5">
+          <Reveal delay={0.05} className="md:col-span-2 lg:col-span-5">
             <div className="flex flex-col sm:flex-row gap-5 sm:gap-6 items-center sm:items-stretch group">
               <div className="w-full sm:w-[46%] shrink-0 overflow-hidden rounded-2xl shadow-[0_14px_34px_rgba(12,35,75,0.12)] border border-white/80 bg-slate-100 h-60 sm:h-auto">
                 <img
                   src="/images/about-statue.jpg"
                   alt="Mary Jesus School Sanctuary Statue"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
@@ -99,7 +101,7 @@ export function InfoCardsSection({
                       key={notice.id}
                       type="button"
                       onClick={() => onSelectNotice(notice)}
-                      className="w-full py-2.5 flex items-center gap-3 text-left group hover:bg-[#f5f8fe] -mx-2 px-2 rounded-lg transition-colors cursor-pointer"
+                      className="w-full py-2.5 flex items-center gap-3 text-left group hover:bg-[#f5f8fe] px-2 rounded-lg transition-colors cursor-pointer"
                     >
                       <div className="w-10 h-10 rounded-lg bg-[#eef3fb] border border-[#dce6f7] flex flex-col items-center justify-center shrink-0 group-hover:bg-[#0c234b] group-hover:border-[#0c234b] transition-colors">
                         <span className="text-[13px] font-bold text-[#0c234b] leading-none group-hover:text-white">
@@ -149,7 +151,7 @@ export function InfoCardsSection({
                       key={ev.id}
                       type="button"
                       onClick={() => onSelectEvent(ev)}
-                      className="w-full py-2.5 flex items-center gap-3 text-left group hover:bg-[#f5f8fe] -mx-2 px-2 rounded-lg transition-colors cursor-pointer"
+                      className="w-full py-2.5 flex items-center gap-3 text-left group hover:bg-[#f5f8fe] px-2 rounded-lg transition-colors cursor-pointer"
                     >
                       <div className="w-10 h-10 rounded-lg bg-[#eef3fb] border border-[#dce6f7] flex flex-col items-center justify-center shrink-0 group-hover:bg-[#0c234b] group-hover:border-[#0c234b] transition-colors">
                         <span className="text-[13px] font-bold text-[#0c234b] leading-none group-hover:text-white">

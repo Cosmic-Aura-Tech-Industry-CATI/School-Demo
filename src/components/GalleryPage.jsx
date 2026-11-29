@@ -100,7 +100,7 @@ export function GalleryPage({ onGoHome, currentPage = 'Gallery' }) {
   const activePhoto = lightboxIdx !== null ? visiblePhotos[lightboxIdx] : null
 
   return (
-    <div id="gallery-page" className="relative overflow-hidden">
+    <div id="gallery-page" className="relative overflow-x-clip">
       {/* Gallery Hero Banner + Tilted Polaroid Collage */}
       <section
         ref={heroRef}
@@ -245,8 +245,8 @@ export function GalleryPage({ onGoHome, currentPage = 'Gallery' }) {
 
       {/* Overlapping Frosted Filter Bar */}
       <div className="relative z-30 -mt-8 sm:-mt-9 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto bg-white/75 backdrop-blur-xl rounded-2xl shadow-[0_14px_38px_rgba(12,35,75,0.1)] border border-white/90 px-3 py-2.5 sm:px-5 sm:py-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="max-w-7xl mx-auto bg-white/75 backdrop-blur-xl rounded-2xl shadow-[0_14px_38px_rgba(12,35,75,0.1)] border border-white/90 px-2.5 py-2.5 sm:px-5 sm:py-3">
+          <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center justify-between gap-1.5 sm:gap-2">
             {GALLERY_CATEGORIES.map((cat) => {
               const Icon = cat.icon ? ICON_MAP[cat.icon] : null
               const active = activeCategory === cat.id
@@ -256,7 +256,7 @@ export function GalleryPage({ onGoHome, currentPage = 'Gallery' }) {
                   key={cat.id}
                   type="button"
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`relative flex-1 min-w-[95px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-xs sm:text-[13.5px] font-semibold transition-colors cursor-pointer ${
+                  className={`relative sm:flex-1 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-full text-[11.5px] sm:text-[13.5px] font-semibold transition-colors cursor-pointer ${
                     active
                       ? 'text-[#0c234b] font-bold'
                       : 'text-[#1c345e] hover:text-[#0c234b] hover:bg-white/60'
@@ -266,7 +266,7 @@ export function GalleryPage({ onGoHome, currentPage = 'Gallery' }) {
                     <motion.span
                       layoutId="galleryFilterPill"
                       transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                      className="shimmer-sweep absolute inset-0 rounded-full bg-gradient-to-b from-[#f8d36b] to-[#dfa12c] shadow-[0_6px_16px_rgba(242,194,83,0.35)]"
+                      className="absolute inset-0 rounded-full bg-gradient-to-b from-[#f8d36b] to-[#dfa12c] shadow-[0_6px_16px_rgba(242,194,83,0.35)]"
                     />
                   )}
                   {Icon && (
@@ -304,6 +304,8 @@ export function GalleryPage({ onGoHome, currentPage = 'Gallery' }) {
                   <img
                     src={photo.image}
                     alt={photo.title}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-[#081936]/0 group-hover:bg-[#081936]/30 transition-colors flex items-center justify-center">
@@ -403,18 +405,18 @@ export function GalleryPage({ onGoHome, currentPage = 'Gallery' }) {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl bg-white/12 backdrop-blur-xl border border-white/25 rounded-3xl overflow-hidden shadow-2xl"
+              className="relative w-full max-w-4xl max-h-[90dvh] overflow-y-auto bg-white/12 backdrop-blur-xl border border-white/25 rounded-3xl shadow-2xl"
             >
               <button
                 type="button"
                 onClick={closeLightbox}
                 aria-label="Close photo preview"
-                className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-[#081936]/75 text-white hover:bg-white hover:text-[#081936] flex items-center justify-center transition-colors cursor-pointer"
+                className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 w-9 h-9 rounded-full bg-[#081936]/75 text-white hover:bg-white hover:text-[#081936] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="relative h-[300px] sm:h-[460px] bg-[#081936] overflow-hidden">
+              <div className="relative h-[240px] sm:h-[420px] lg:h-[460px] bg-[#081936] overflow-hidden">
                 <AnimatePresence initial={false} custom={lightboxDir} mode="sync">
                   <motion.img
                     key={activePhoto.id}

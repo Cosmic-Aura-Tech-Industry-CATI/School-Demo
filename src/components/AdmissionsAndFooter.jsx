@@ -167,7 +167,7 @@ export function AdmissionsAndFooter({
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Mail className="w-4 h-4 text-[#f2c253] shrink-0" />
-                  <span>admissions@maryjesusschool.edu.in</span>
+                  <span className="break-all sm:break-normal">admissions@maryjesusschool.edu.in</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Clock className="w-4 h-4 text-[#f2c253] shrink-0" />

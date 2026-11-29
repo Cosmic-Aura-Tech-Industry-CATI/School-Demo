@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   X,
@@ -11,8 +11,22 @@ import {
   Clock,
 } from 'lucide-react'
 import { LATEST_NOTICES } from '../data/schoolData'
+import { lockPageScroll } from '../utils/scrollLock'
 
 function ModalShell({ open, onClose, title, subtitle, children }) {
+  useEffect(() => {
+    if (!open) return
+    const unlockScroll = lockPageScroll()
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose?.()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      unlockScroll()
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open, onClose])
+
   return (
     <AnimatePresence>
       {open && (
@@ -20,7 +34,7 @@ function ModalShell({ open, onClose, title, subtitle, children }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-[#061229]/70 backdrop-blur-sm"
+          className="fixed inset-0 z-[95] flex items-center justify-center p-3 sm:p-4 bg-[#061229]/70 backdrop-blur-sm"
           onClick={onClose}
         >
           <motion.div
@@ -29,16 +43,16 @@ function ModalShell({ open, onClose, title, subtitle, children }) {
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden"
+            className="w-full max-w-lg max-h-[90dvh] flex flex-col bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden"
           >
-            <div className="bg-gradient-to-r from-[#0c234b] to-[#163a74] px-6 py-4 text-white flex items-start justify-between gap-4">
+            <div className="bg-gradient-to-r from-[#0c234b] to-[#163a74] px-5 sm:px-6 py-4 text-white flex items-start justify-between gap-4 shrink-0">
               <div>
                 {subtitle && (
                   <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#f2c253]">
                     {subtitle}
                   </p>
                 )}
-                <h3 className="font-serif text-xl font-bold mt-0.5">{title}</h3>
+                <h3 className="font-serif text-lg sm:text-xl font-bold mt-0.5">{title}</h3>
               </div>
               <button
                 type="button"
@@ -49,7 +63,7 @@ function ModalShell({ open, onClose, title, subtitle, children }) {
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-6 max-h-[75vh] overflow-y-auto">{children}</div>
+            <div className="p-5 sm:p-6 overflow-y-auto overscroll-contain flex-1">{children}</div>
           </motion.div>
         </motion.div>
       )}
